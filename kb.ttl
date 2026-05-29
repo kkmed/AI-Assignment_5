@@ -1,0 +1,86 @@
+@prefix ex: <http://example.org/travel#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# -----------------
+# ONTOLOGY SCHEMA
+# -----------------
+
+ex:TravelInterest a owl:Class ;
+    rdfs:label "Travel Interest Category" .
+
+ex:Destination a owl:Class ;
+    rdfs:label "Tourist Place / Attraction" .
+
+ex:DiningOption a owl:Class ;
+    rdfs:label "Food & Dining Recommendation" .
+
+ex:hasCategory a owl:ObjectProperty ;
+    rdfs:domain ex:Destination ;
+    rdfs:range ex:TravelInterest ;
+    rdfs:label "has travel interest category" .
+
+ex:pairsWithInterest a owl:ObjectProperty ;
+    rdfs:domain ex:DiningOption ;
+    rdfs:range ex:TravelInterest ;
+    rdfs:label "pairs with travel interest" .
+
+ex:hasName a owl:DatatypeProperty ;
+    rdfs:domain [ owl:unionOf (ex:Destination ex:DiningOption) ] ;
+    rdfs:range xsd:string .
+
+ex:hasCost a owl:DatatypeProperty ;
+    rdfs:domain [ owl:unionOf (ex:Destination ex:DiningOption) ] ;
+    rdfs:range xsd:integer .
+
+ex:hasRating a owl:DatatypeProperty ;
+    rdfs:domain ex:Destination ;
+    rdfs:range xsd:float .
+
+# -----------------
+# KNOWLEDGE GRAPH (INDIVIDUALS)
+# -----------------
+
+ex:WineLover a ex:TravelInterest ;
+    rdfs:label "Wine Tasting" .
+
+ex:Nature a ex:TravelInterest ;
+    rdfs:label "Nature & Outdoors" .
+
+ex:History a ex:TravelInterest ;
+    rdfs:label "History & Museums" .
+
+ex:NapaValley a ex:Destination ;
+    ex:hasName "Napa Valley Wineries" ;
+    ex:hasCategory ex:WineLover ;
+    ex:hasCost 150 ;
+    ex:hasRating 4.8 .
+
+ex:Yosemite a ex:Destination ;
+    ex:hasName "Yosemite National Park" ;
+    ex:hasCategory ex:Nature ;
+    ex:hasCost 35 ;
+    ex:hasRating 4.9 .
+
+ex:Alcatraz a ex:Destination ;
+    ex:hasName "Alcatraz Island" ;
+    ex:hasCategory ex:History ;
+    ex:hasCost 45 ;
+    ex:hasRating 4.6 .
+
+ex:SteakHouse a ex:DiningOption ;
+    ex:hasName "Prime Steakhouse" ;
+    ex:pairsWithInterest ex:WineLover ;
+    ex:hasCost 80 .
+
+ex:BurgerJoint a ex:DiningOption ;
+    ex:hasName "Adventure Burgers" ;
+    ex:pairsWithInterest ex:Nature ;
+    ex:hasCost 15 .
+
+ex:CafeMuseum a ex:DiningOption ;
+    ex:hasName "Heritage Café" ;
+    ex:pairsWithInterest ex:History ;
+    ex:hasCost 20 .
